@@ -175,6 +175,67 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-direc
   </div>
 </section>
 
+<!-- PROJECT: Addi wallet loyalty card -->
+<section class="project" aria-labelledby="p5">
+  <div class="meta">
+    <span class="pill demo">Own product</span>
+    <span class="pill live">Tested on a real iPhone</span>
+    <span class="pill plain">Cafés</span>
+    <span class="pill plain">Apple + Google Wallet</span>
+  </div>
+  <h2 id="p5">A café loyalty card that speaks Egyptian Arabic when you walk by</h2>
+
+  <div class="two">
+    <div>
+      <div class="label">The problem</div>
+      <p>Customers walk past their favourite café every day and don't come in. Nobody downloads an app for one café, and WhatsApp blasts feel like spam.</p>
+    </div>
+    <div>
+      <div class="label">What I built</div>
+      <p>A loyalty card that goes straight into Apple Wallet or Google Wallet from one QR scan, no app. On iPhone, when the customer walks near the branch, the card appears on the lock screen with a personal message in Egyptian Arabic, using their name and favourite drink. The message changes every day and with the weather.</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-name">Workflow 1 · QR signup and wallet card (12 nodes)</div>
+    <div class="chain" role="img" aria-label="Customer scans a QR, fills an n8n form, input is validated, customer is saved once per phone number, a Passcreator wallet card is created with the café location, and the phone opens the Add to Wallet screen">
+      <div class="node trigger"><b>QR on the table</b><span>n8n Form</span></div><div class="arrow"></div>
+      <div class="node"><b>Validate</b><span>Egyptian phone · consent</span></div><div class="arrow"></div>
+      <div class="node"><b>Save customer</b><span>Postgres · upsert</span></div><div class="arrow"></div>
+      <div class="node"><b>Create card</b><span>Passcreator API</span></div><div class="arrow"></div>
+      <div class="node"><b>Add to Wallet</b><span>iPhone / Android</span></div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-name">Workflow 2 · Daily and weather messages (10 nodes)</div>
+    <div class="chain" role="img" aria-label="Every hour the workflow reads each café's weather, picks rain, cold, hot or normal, builds today's message per customer and updates the wallet card only when the message changed">
+      <div class="node trigger"><b>Every hour</b><span>Schedule</span></div><div class="arrow"></div>
+      <div class="node"><b>Weather</b><span>Open-Meteo per café</span></div><div class="arrow"></div>
+      <div class="node"><b>Pick mood</b><span>rain · cold · hot</span></div><div class="arrow"></div>
+      <div class="node"><b>Today's message</b><span>Code · per customer</span></div><div class="arrow"></div>
+      <div class="node"><b>Update card</b><span>PATCH only if changed</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="label" style="margin-bottom:8px">Details I'm proud of</div>
+    <ul class="points">
+      <li>The customer taps "sign me up" and the phone jumps straight to Apple's Add to Wallet screen. The workflow reads the device and sends iPhone and Android users to the right wallet.</li>
+      <li>New customers first get a welcome message, because they sign up inside the café. The playful "you walked past and didn't come in 🥲" messages start the next day.</li>
+      <li>On a cold night it says "الجو برد يا يزيد 🥶 اللاتيه السخن مستنيك". When it rains, the message switches to a rain line by itself.</li>
+      <li>One phone number is one customer per café, written with Arabic or Latin digits, with or without +20. Scanning twice never creates a second card.</li>
+      <li>Multi-café from day one: each café is one database row with its own location, discount and card design.</li>
+    </ul>
+  </div>
+
+  <div class="media">
+    <a class="chip-link" href="https://vt.tiktok.com/ZSsvsTtH5/" target="_blank" rel="noopener">&#9654; Watch it on TikTok</a>
+  </div>
+
+  <p class="muted">Two n8n workflows, a Supabase database and the Passcreator wallet API, on a self-hosted server. Demo café: "2hwet Yazied".</p>
+</section>
+
 <!-- PROJECT: Lead capture -->
 <section class="project" aria-labelledby="p4">
   <div class="meta">
@@ -360,6 +421,10 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-direc
     <span class="tool">Supabase · Postgres · Storage</span>
     <span class="tool">SQL · PL/pgSQL</span>
     <span class="tool">Google Sheets</span>
+    <span class="tool">Apple Wallet · Google Wallet passes</span>
+    <span class="tool">Passcreator API</span>
+    <span class="tool">n8n Forms</span>
+    <span class="tool">Open-Meteo weather API</span>
     <span class="tool">PWA / offline forms</span>
     <span class="tool">Word .docx generation</span>
     <span class="tool">Hostinger</span>
